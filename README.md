@@ -1,4 +1,4 @@
-# CRM FOR CS50X
+# CRM 1.2
 
 CRM FOR CS50X es una aplicación web hecha con Python, Flask y SQLite para gestionar clientes, proyectos, tareas, pagos, notas e importaciones de leads desde archivos CSV o JSON.
 
