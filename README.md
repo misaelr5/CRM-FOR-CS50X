@@ -1,6 +1,6 @@
 # CRM 1.2
 
-CRM FOR CS50X es una aplicación web hecha con Python, Flask y SQLite para gestionar clientes, proyectos, tareas, pagos, notas e importaciones de leads desde archivos CSV o JSON.
+MYCODE CRM es una aplicación web hecha con Python, Flask y SQLite para gestionar clientes, proyectos, tareas, pagos, notas e importaciones de leads desde archivos CSV o JSON.
 
 Su función principal es centralizar el seguimiento comercial y operativo de un pequeño negocio: registrar clientes, crear proyectos, controlar estados, cargar tareas pendientes y revisar métricas desde un panel simple.
 
