@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Error" if lang != "es" else "Error" }} {{ code }} - ISRA{% endblock %}
+{% block heading %}{{ "Error" }} {{ code }}{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h2>{{ message }}</h2>
+    <p class="muted">{{ "Volvé al panel y seguí moviendo el flujo de ISRA." if lang == "es" else "Return to the dashboard and keep the ISRA workflow moving." }}</p>
+    <a class="btn primary" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">{{ "Volver" if lang == "es" else "Go back" }}</a>
+</section>
+{% endblock %}

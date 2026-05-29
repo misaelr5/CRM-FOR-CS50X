@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Iniciar sesión - ISRA" if lang == "es" else "Login - ISRA" }}{% endblock %}
+{% block heading %}{{ "Iniciar sesión" if lang == "es" else "Login" }}{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <div>
+        <p class="eyebrow">{{ "Bienvenido de nuevo" if lang == "es" else "Welcome back" }}</p>
+        <h2>{{ "Gestiona las operaciones de ISRA desde un solo lugar." if lang == "es" else "Run ISRA client operations from one place." }}</h2>
+    </div>
+    <form method="post" class="form">
+        <label>{{ "Usuario" if lang == "es" else "Username" }}
+            <input name="username" value="{{ username or '' }}" required autofocus>
+        </label>
+        <label>{{ "Contraseña" if lang == "es" else "Password" }}
+            <input type="password" name="password" required>
+        </label>
+        <button class="btn primary" type="submit">{{ "Ingresar" if lang == "es" else "Login" }}</button>
+    </form>
+    <p class="muted">{{ "¿Todavía no tenés cuenta?" if lang == "es" else "No account yet?" }} <a href="{{ url_for('register') }}">{{ "Crear una" if lang == "es" else "Create one" }}</a></p>
+</section>
+{% endblock %}

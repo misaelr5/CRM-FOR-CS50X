@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Panel - ISRA" if lang == "es" else "Dashboard - ISRA" }}{% endblock %}
+{% block heading %}{{ "Panel" if lang == "es" else "Dashboard" }}{% endblock %}
+{% block actions %}
+<a class="btn primary" href="{{ url_for('project_new') }}">{{ "Nuevo proyecto" if lang == "es" else "New Project" }}</a>
+{% endblock %}
+{% block content %}
+<section class="metric-grid">
+    <article class="metric"><span>{{ "Clientes" if lang == "es" else "Clients" }}</span><strong>{{ metrics.total_clients }}</strong></article>
+    <article class="metric"><span>{{ "Proyectos" if lang == "es" else "Projects" }}</span><strong>{{ metrics.total_projects }}</strong></article>
+    <article class="metric"><span>{{ "Activos" if lang == "es" else "Active" }}</span><strong>{{ metrics.active_projects }}</strong></article>
+    <article class="metric"><span>{{ "Entregados" if lang == "es" else "Delivered" }}</span><strong>{{ metrics.delivered_projects }}</strong></article>
+    <article class="metric"><span>{{ "Tareas pendientes" if lang == "es" else "Pending tasks" }}</span><strong>{{ metrics.pending_tasks }}</strong></article>
+    <article class="metric danger"><span>{{ "Vencidas" if lang == "es" else "Overdue" }}</span><strong>{{ metrics.overdue_tasks }}</strong></article>
+    <article class="metric"><span>{{ "Ingresos estimados" if lang == "es" else "Estimated revenue" }}</span><strong>{{ metrics.budget_total|money }}</strong></article>
+    <article class="metric"><span>{{ "Pagado" if lang == "es" else "Paid" }}</span><strong>{{ metrics.paid_total|money }}</strong></article>
+    <article class="metric"><span>{{ "Monto pendiente" if lang == "es" else "Pending amount" }}</span><strong>{{ metrics.pending_total|money }}</strong></article>
+</section>
+
+<section class="grid-two">
+    <article class="panel">
+        <div class="panel-head">
+            <h2>{{ "Estado de proyectos" if lang == "es" else "Project Status" }}</h2>
+            <span class="chip">{{ "Resumen en vivo" if lang == "es" else "Live mix" }}</span>
+        </div>
+        <canvas id="statusChart" height="190" data-labels='{{ status_labels|tojson }}' data-values='{{ status_values|tojson }}'></canvas>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h2>{{ "Próximos vencimientos" if lang == "es" else "Upcoming Deadlines" }}</h2>
+            <a href="{{ url_for('tasks') }}">{{ "Ver todas" if lang == "es" else "View all" }}</a>
+        </div>
+        <div class="list">
+            {% for task in upcoming_tasks %}
+            <a class="list-row" href="{{ url_for('project_detail', project_id=task.project_id) }}">
+                <span>
+                    <strong>{{ task.title }}</strong>
+                    <small>{{ task.project_name }}</small>
+                </span>
+                <em>{{ task.due_date or ("Sin fecha" if lang == "es" else "No date") }}</em>
+            </a>
+            {% else %}
+            <p class="empty">{{ "Todavía no hay vencimientos pendientes." if lang == "es" else "No pending deadlines yet." }}</p>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>{{ "Proyectos recientes" if lang == "es" else "Recent Projects" }}</h2>
+        <a href="{{ url_for('projects') }}">{{ "Gestionar proyectos" if lang == "es" else "Manage projects" }}</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>{{ "Nombre" if lang == "es" else "Name" }}</th><th>{{ "Cliente" if lang == "es" else "Client" }}</th><th>{{ "Estado" if lang == "es" else "Status" }}</th><th>{{ "Presupuesto" if lang == "es" else "Budget" }}</th><th>{{ "Fecha límite" if lang == "es" else "Deadline" }}</th></tr></thead>
+            <tbody>
+                {% for project in recent_projects %}
+                <tr>
+                    <td><a href="{{ url_for('project_detail', project_id=project.id) }}">{{ project.name }}</a></td>
+                    <td>{{ project.client_name }}</td>
+                    <td><span class="status">{{ project.status }}</span></td>
+                    <td>{{ project.budget|money }}</td>
+                    <td>{{ project.deadline or "-" }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty">{{ "Crea tu primer cliente y proyecto para empezar." if lang == "es" else "Create your first client and project to start." }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

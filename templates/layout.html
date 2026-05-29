@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ 'es' if lang == 'es' else 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ISRA{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <div class="app-shell">
+        {% if session.get("user_id") %}
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('dashboard') }}">
+                <span class="brand-mark">
+                    <img src="{{ url_for('static', filename='mycode-logo.png') }}" alt="ISRA logo">
+                </span>
+                <span>
+                    <strong>ISRA</strong>
+                    <small>{{ t("Business Ops") }}</small>
+                </span>
+            </a>
+            <nav class="nav">
+                <a href="{{ url_for('dashboard') }}">{{ t("Dashboard") }}</a>
+                <a href="{{ url_for('clients') }}">{{ t("Clients") }}</a>
+                <a href="{{ url_for('projects') }}">{{ t("Projects") }}</a>
+                <a href="{{ url_for('tasks') }}">{{ t("Tasks") }}</a>
+                <a href="{{ url_for('imports') }}">{{ t("Imports") }}</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span>{{ session.get("username") }}</span>
+                <a href="{{ url_for('logout') }}">{{ t("Logout") }}</a>
+            </div>
+        </aside>
+        {% endif %}
+
+        <main class="main {% if not session.get('user_id') %}main-centered{% endif %}">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">{{ t("Internal client and project operations") }}</p>
+                    <h1>{% block heading %}ISRA{% endblock %}</h1>
+                </div>
+                <div class="topbar-actions">
+                    <a class="btn ghost lang-switch" href="{{ url_for('toggle_language') }}">
+                        <span>{{ "Cambiar a inglés" if lang == "es" else "Cambiar a español" }}</span>
+                        {% if lang == "es" %}
+                            <img class="lang-flag" src="https://flagcdn.com/w40/us.png" alt="" aria-hidden="true">
+                        {% else %}
+                            <img class="lang-flag" src="https://flagcdn.com/w40/ar.png" alt="" aria-hidden="true">
+                        {% endif %}
+                    </a>
+                    {% block actions %}{% endblock %}
+                </div>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <section class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

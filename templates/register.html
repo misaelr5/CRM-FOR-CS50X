@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Registro - ISRA" if lang == "es" else "Register - ISRA" }}{% endblock %}
+{% block heading %}{{ "Crear cuenta" if lang == "es" else "Create Account" }}{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <div>
+        <p class="eyebrow">{{ "Nuevo espacio de trabajo" if lang == "es" else "New workspace" }}</p>
+        <h2>{{ "Comenzá a gestionar el flujo interno de ISRA." if lang == "es" else "Start managing ISRA's internal workflow." }}</h2>
+        <p class="muted">{{ "Creá una cuenta privada para clientes, proyectos, tareas, pagos y notas." if lang == "es" else "Create a private account for your clients, projects, tasks, payments, and notes." }}</p>
+    </div>
+    <form method="post" class="form">
+        <label>{{ "Usuario" if lang == "es" else "Username" }}
+            <input name="username" value="{{ username or '' }}" autocomplete="username" required>
+        </label>
+        <label>{{ "Contraseña" if lang == "es" else "Password" }}
+            <input type="password" name="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <label>{{ "Confirmar contraseña" if lang == "es" else "Confirm Password" }}
+            <input type="password" name="confirmation" autocomplete="new-password" minlength="6" required>
+        </label>
+        <button class="btn primary" type="submit">{{ "Crear cuenta" if lang == "es" else "Create Account" }}</button>
+    </form>
+    <p class="muted">{{ "¿Ya tenés cuenta?" if lang == "es" else "Already have an account?" }} <a href="{{ url_for('login') }}">{{ "Iniciar sesión" if lang == "es" else "Log in" }}</a></p>
+</section>
+{% endblock %}

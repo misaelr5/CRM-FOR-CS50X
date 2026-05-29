@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Clientes - ISRA" if lang == "es" else "Clients - ISRA" }}{% endblock %}
+{% block heading %}{{ "Clientes" if lang == "es" else "Clients" }}{% endblock %}
+{% block actions %}
+<a class="btn ghost" href="{{ url_for('imports') }}">{{ "Importar leads" if lang == "es" else "Import Leads" }}</a>
+<a class="btn primary" href="{{ url_for('client_new') }}">{{ "Nuevo cliente" if lang == "es" else "New Client" }}</a>
+{% endblock %}
+{% block content %}
+<section class="cards-grid">
+    {% for client in clients %}
+    <article class="card">
+        <div class="card-head">
+            <div>
+                <h2>{{ client.name }}</h2>
+                <p>{{ client.company or ("Cliente independiente" if lang == "es" else "Independent client") }}</p>
+            </div>
+            <a class="btn ghost" href="{{ url_for('client_edit', client_id=client.id) }}">{{ "Editar" if lang == "es" else "Edit" }}</a>
+        </div>
+        <dl class="details">
+            <div><dt>{{ "Email" if lang == "es" else "Email" }}</dt><dd>{{ client.email or "-" }}</dd></div>
+            <div><dt>{{ "Teléfono" if lang == "es" else "Phone" }}</dt><dd>{{ client.phone or "-" }}</dd></div>
+            <div><dt>{{ "Origen" if lang == "es" else "Source" }}</dt><dd>{{ client.source or "-" }}</dd></div>
+        </dl>
+        {% if client.notes %}<p class="notes">{{ client.notes }}</p>{% endif %}
+        <form method="post" action="{{ url_for('client_delete', client_id=client.id) }}" onsubmit="return confirm('{{ "Eliminar este cliente?" if lang == "es" else "Delete this client?" }}');">
+            <button class="btn danger" type="submit">{{ "Eliminar" if lang == "es" else "Delete" }}</button>
+        </form>
+    </article>
+    {% else %}
+    <p class="empty">{{ "Todavía no hay clientes. Agregá el primer lead o cliente para ISRA." if lang == "es" else "No clients yet. Add the first lead or customer for ISRA." }}</p>
+    {% endfor %}
+</section>
+{% endblock %}

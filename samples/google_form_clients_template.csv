@@ -1,0 +1,3 @@
+full_name,business_name,phone,email,city,business_type,service_needed,current_problem,goal,budget_range,urgency,reference_links,extra_notes
+Ana Rodriguez,Cafe Centro,+598 99 123 456,ana@example.com,Montevideo,Cafe,Landing page,"Needs more WhatsApp inquiries","Launch a clear menu and contact page","USD 300-600",High,https://example.com/reference,"Prefers afternoon calls"
+Bruno Silva,Silva Taller,+598 98 222 333,bruno@example.com,Canelones,Auto repair,Website redesign,"Current site is outdated","Show services and capture quote requests","USD 600-1000",Medium,,"Asked about monthly maintenance"

@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Proyectos - ISRA" if lang == "es" else "Projects - ISRA" }}{% endblock %}
+{% block heading %}{{ "Proyectos" if lang == "es" else "Projects" }}{% endblock %}
+{% block actions %}<a class="btn primary" href="{{ url_for('project_new') }}">{{ "Nuevo proyecto" if lang == "es" else "New Project" }}</a>{% endblock %}
+{% block content %}
+<section class="filters">
+    <a class="{{ 'active' if not active_status }}" href="{{ url_for('projects') }}">{{ "Todos" if lang == "es" else "All" }}</a>
+    {% for status in statuses %}
+    <a class="{{ 'active' if active_status == status }}" href="{{ url_for('projects', status=status) }}">{{ status }}</a>
+    {% endfor %}
+</section>
+
+<section class="cards-grid">
+    {% for project in projects %}
+    <article class="card project-card">
+        <div class="card-head">
+            <div>
+                <h2><a href="{{ url_for('project_detail', project_id=project.id) }}">{{ project.name }}</a></h2>
+                <p>{{ project.client_name }} - {{ project.type or ("Proyecto web" if lang == "es" else "Web project") }}</p>
+            </div>
+            <span class="status">{{ project.status }}</span>
+        </div>
+        <dl class="details">
+            <div><dt>{{ "Presupuesto" if lang == "es" else "Budget" }}</dt><dd>{{ project.budget|money }}</dd></div>
+            <div><dt>{{ "Pago inicial" if lang == "es" else "Initial Paid" }}</dt><dd>{{ project.paid_amount|money }}</dd></div>
+            <div><dt>{{ "Fecha límite" if lang == "es" else "Deadline" }}</dt><dd>{{ project.deadline or "-" }}</dd></div>
+        </dl>
+        <p class="notes">{{ project.description or ("Sin descripción todavía." if lang == "es" else "No description yet.") }}</p>
+        <div class="form-actions">
+            <a class="btn ghost" href="{{ url_for('project_edit', project_id=project.id) }}">{{ "Editar" if lang == "es" else "Edit" }}</a>
+            <form method="post" action="{{ url_for('project_delete', project_id=project.id) }}" onsubmit="return confirm('{{ "Eliminar este proyecto y sus elementos?" if lang == "es" else "Delete this project and its workflow items?" }}');">
+                <button class="btn danger" type="submit">{{ "Eliminar" if lang == "es" else "Delete" }}</button>
+            </form>
+        </div>
+    </article>
+    {% else %}
+    <p class="empty">{{ "No se encontraron proyectos para este filtro." if lang == "es" else "No projects found for this filter." }}</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Importar leads - ISRA" if lang == "es" else "Import Leads - ISRA" }}{% endblock %}
+{% block heading %}{{ "Importar leads" if lang == "es" else "Import Leads" }}{% endblock %}
+{% block actions %}
+<a class="btn ghost" href="{{ url_for('google_form_clients_template') }}">{{ "Plantilla CSV" if lang == "es" else "CSV Template" }}</a>
+{% endblock %}
+{% block content %}
+<section class="grid-two">
+    <article class="panel">
+        <div class="panel-head">
+            <h2>{{ "Archivo de Google Forms/Sheets" if lang == "es" else "Google Forms/Sheets File" }}</h2>
+            <span class="chip">CSV / JSON</span>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="form import-form">
+            <input type="hidden" name="action" value="preview">
+            <label>{{ "Archivo CSV o JSON" if lang == "es" else "CSV or JSON file" }}
+                <input type="file" name="import_file" accept=".csv,.json,text/csv,application/json" required>
+            </label>
+            <button class="btn primary" type="submit">{{ "Ver vista previa" if lang == "es" else "Preview Import" }}</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h2>{{ "Campos reconocidos" if lang == "es" else "Recognized Fields" }}</h2>
+            <span class="chip">{{ expected_columns|length }}</span>
+        </div>
+        <div class="column-list">
+            {% for column in expected_columns %}
+            <code>{{ column }}</code>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+
+{% if preview %}
+<section class="panel import-preview">
+    <div class="panel-head">
+        <h2>{{ "Vista previa" if lang == "es" else "Preview" }}</h2>
+        <span class="chip">{{ preview|length }} {{ "filas" if lang == "es" else "rows" }}</span>
+    </div>
+    <div class="import-stats">
+        <span class="import-pill ready">{{ preview|selectattr("status", "equalto", "ready")|list|length }} {{ "listas" if lang == "es" else "ready" }}</span>
+        <span class="import-pill duplicate">{{ preview|selectattr("status", "equalto", "duplicate")|list|length }} {{ "duplicadas" if lang == "es" else "duplicates" }}</span>
+        <span class="import-pill error">{{ preview|selectattr("status", "equalto", "error")|list|length }} {{ "con error" if lang == "es" else "errors" }}</span>
+    </div>
+    <div class="table-wrap">
+        <table class="preview-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{{ "Estado" if lang == "es" else "Status" }}</th>
+                    <th>{{ "Nombre" if lang == "es" else "Name" }}</th>
+                    <th>{{ "Empresa" if lang == "es" else "Company" }}</th>
+                    <th>Email</th>
+                    <th>{{ "Telefono" if lang == "es" else "Phone" }}</th>
+                    <th>{{ "Servicio" if lang == "es" else "Service" }}</th>
+                    <th>{{ "Validacion" if lang == "es" else "Validation" }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in preview %}
+                <tr class="preview-row {{ item.status }}">
+                    <td>{{ item.row_number }}</td>
+                    <td><span class="import-pill {{ item.status }}">{{ item.status }}</span></td>
+                    <td>{{ item.data.full_name or "-" }}</td>
+                    <td>{{ item.data.business_name or "-" }}</td>
+                    <td>{{ item.data.email or "-" }}</td>
+                    <td>{{ item.data.phone or "-" }}</td>
+                    <td>{{ item.data.service_needed or "-" }}</td>
+                    <td>
+                        {% if item.errors or item.warnings %}
+                        <ul class="import-issues">
+                            {% for error in item.errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                            {% for warning in item.warnings %}
+                            <li>{{ warning }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <span class="muted">{{ "Lista para importar" if lang == "es" else "Ready to import" }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <form method="post" class="form-actions import-confirm">
+        <input type="hidden" name="action" value="confirm">
+        <a class="btn ghost" href="{{ url_for('imports') }}">{{ "Cancelar" if lang == "es" else "Cancel" }}</a>
+        <button class="btn primary" type="submit">{{ "Crear leads validos" if lang == "es" else "Create Valid Leads" }}</button>
+    </form>
+</section>
+{% endif %}
+
+{% if summary %}
+<section class="panel">
+    <div class="panel-head">
+        <h2>{{ "Resultado" if lang == "es" else "Result" }}</h2>
+    </div>
+    <dl class="details">
+        <div><dt>{{ "Clientes" if lang == "es" else "Clients" }}</dt><dd>{{ summary.clients }}</dd></div>
+        <div><dt>{{ "Proyectos" if lang == "es" else "Projects" }}</dt><dd>{{ summary.projects }}</dd></div>
+        <div><dt>{{ "Notas" if lang == "es" else "Notes" }}</dt><dd>{{ summary.notes }}</dd></div>
+        <div><dt>{{ "Omitidos" if lang == "es" else "Skipped" }}</dt><dd>{{ summary.skipped|length }}</dd></div>
+    </dl>
+    {% if summary.skipped %}
+    <div class="list">
+        {% for item in summary.skipped %}
+        <div class="list-row"><span>{{ item }}</span></div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

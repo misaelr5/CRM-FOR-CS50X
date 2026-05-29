@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}{{ (mode ~ " Cliente") if lang == "es" else (mode ~ " Client") }} - ISRA{% endblock %}
+{% block heading %}{{ (mode ~ " Cliente") if lang == "es" else (mode ~ " Client") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+    <form method="post" class="form">
+        <label>{{ "Nombre" if lang == "es" else "Name" }}
+            <input name="name" value="{{ client.name or '' }}" required>
+        </label>
+        <label>{{ "Empresa" if lang == "es" else "Company" }}
+            <input name="company" value="{{ client.company or '' }}">
+        </label>
+        <div class="form-grid">
+            <label>{{ "Teléfono" if lang == "es" else "Phone" }}
+                <input name="phone" value="{{ client.phone or '' }}">
+            </label>
+            <label>{{ "Email" if lang == "es" else "Email" }}
+                <input type="email" name="email" value="{{ client.email or '' }}">
+            </label>
+        </div>
+        <label>{{ "Origen" if lang == "es" else "Source" }}
+            <input name="source" value="{{ client.source or '' }}" placeholder="{{ 'Referencia, Instagram, sitio web...' if lang == 'es' else 'Referral, Instagram, website...' }}">
+        </label>
+        <label>{{ "Notas" if lang == "es" else "Notes" }}
+            <textarea name="notes" rows="4">{{ client.notes or '' }}</textarea>
+        </label>
+        <div class="form-actions">
+            <a class="btn ghost" href="{{ url_for('clients') }}">{{ "Cancelar" if lang == "es" else "Cancel" }}</a>
+            <button class="btn primary" type="submit">{{ (mode ~ " Cliente") if lang == "es" else (mode ~ " Client") }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

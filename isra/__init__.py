@@ -1,0 +1,1 @@
+"""ISRA CRM package."""
