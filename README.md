@@ -1,23 +1,91 @@
-# CRM 1.2
+# CRM — CS50x Final Project
 
-MYCODE CRM es una aplicación web hecha con Python, Flask y SQLite para gestionar clientes, proyectos, tareas, pagos, notas e importaciones de leads desde archivos CSV o JSON.
+Customer relationship management application built as my final project for **Harvard CS50x**.
 
-Su función principal es centralizar el seguimiento comercial y operativo de un pequeño negocio: registrar clientes, crear proyectos, controlar estados, cargar tareas pendientes y revisar métricas desde un panel simple.
+The system centralizes customers, projects, tasks, payments, notes and lead imports in one web application, with a simple dashboard for commercial and operational follow-up.
 
-Este proyecto fue realizado como tarea final para Harvard CS50x, aplicando conceptos de backend, base de datos, autenticación, templates HTML, CSS, JavaScript y organización de código.
+## Project purpose
 
-## Cómo ejecutarlo
+Small businesses often manage customer information across spreadsheets, chats and scattered notes. This project explores how a lightweight CRM can centralize that information and make day-to-day follow-up easier.
+
+## Main features
+
+- Customer management
+- Project tracking
+- Task management
+- Payment tracking
+- Notes and follow-up information
+- Lead imports from CSV and JSON files
+- Dashboard with business metrics
+- User authentication
+- Persistent relational data storage
+
+## Stack
+
+- **Python**
+- **Flask**
+- **SQLite**
+- **Jinja templates**
+- **HTML5**
+- **CSS3**
+- **JavaScript**
+
+## What I practiced
+
+This project was developed to apply the core concepts covered in CS50x in a complete application:
+
+- Backend development with Python
+- HTTP request/response flows
+- Authentication
+- Relational database design
+- SQL queries
+- Server-rendered templates
+- Form handling and validation
+- Application structure
+- Frontend integration
+
+## Local development
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
 .\.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Initialize the database:
+
+```bash
 flask --app app init-db
+```
+
+Run the application:
+
+```bash
 flask --app app run
 ```
 
-Luego abrir:
+Then open:
 
 ```text
 http://127.0.0.1:5000
 ```
+
+## Context
+
+This repository represents an earlier stage of my development path and complements my newer TypeScript/Next.js projects by showing my backend foundations in Python, Flask and SQL.
+
+---
+
+**Author:** [Misael Ledesma](https://github.com/misaelr5)
